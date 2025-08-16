@@ -1,0 +1,57 @@
+- Open the json to try and identify a variable which I could use to find something I can work with, something I can use as a key to split the data up into something workable
+    - "Date" could that variable
+    - 32 Records each week, 16 for simple matchup data, 16 for detailed game information
+    
+
+- Get Year and Week
+- Find Matchup field 'shortName' to get 'Team A @ Team B'
+    - Split that to get home and away teams
+- 'competitions' has a list of all the data relating to each game, appears 16 times
+    - This field is actually best to use, not splitting shortName
+
+- 'Leaders' list contains all values for the stat categories
+- Need to iterate over every stat and athlete
+    - Create a list and append. Passing, Rushing, Receiving by statName
+
+Considerations:
+    - Overtime, running records of each team
+
+Data from some weeks shows up as none, json for stat leaders, scores, etc must be different
+    - linescores disctionary stops working at some point
+    - All of 2025 has no linescores, also coincides with betting data being added
+        - 2025 Scheduled not played yet, duh
+
+2017 Week 1 Mia - TB and 2022 Week 17 Cin - Buf have issues
+
+2017 - Hurricance Irma - Game Moved to week 11
+2022 - Damar Hamlin
+
+Need to gather Status as well to determine if game has been postponed, cancelled
+
+How are bye weeks handled?
+    - Need to create a dict of teams to check if all teams exist. If not, create a record for bye week teams?
+    - Maybe create a table of teams, team id's?
+        - If team does not exist then bye week is true
+
+Special notes for neutral site games like Madrid, Sao Paolo?
+    - There a variable which is neutralSite = true/false.
+    - I'll just store that and the front end devs can then make notations on the scoreboard using city as "NFL {city} Game" like in ESPM scoreboard
+
+Better to store Stadiums and Teams as ID's in their own table to support querying based on non-strings?
+
+Should probably store headlines
+
+- Need to handle LAC/Vegas move and change of team name
+- Need to handle Washington Redskins/Commanders
+
+    - To Handle this I will build team_dict from beginnning of 2024 when everything is updated and no name changes are needed
+    - I Checked 2015, and team IDs stay consistent regardless of name or location change
+
+- Convert time for local time zone?
+    - Check for daylight savings
+
+- Bills played the browns in Detroit in 2022
+
+
+
+

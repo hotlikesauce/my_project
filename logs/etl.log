@@ -1,0 +1,7 @@
+2025-08-15 10:05:03,711 - INFO - ---End ESPN Game ETL---
+2025-08-16 09:12:22,632 - INFO - ---Beginning ESPN Game ETL---
+2025-08-16 09:12:23,586 - INFO - Added game_data with 2897 records to data.db
+2025-08-16 09:12:23,599 - INFO - Added team_ids with 32 records to data.db
+2025-08-16 09:12:25,805 - INFO - Added results_by_team with 6144 records to data.db
+2025-08-16 09:12:25,811 - INFO - Elapsed time: 3.18 seconds
+2025-08-16 09:12:25,812 - INFO - ---End ESPN Game ETL---
